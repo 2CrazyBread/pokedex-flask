@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Колекція · Покедекс{% endblock %}
+{% block content %}
+<h1>Моя колекція</h1>
+<form class="search filters" method="get">
+    <label class="sr-only" for="q">Назва або псевдонім</label>
+    <input id="q" name="q" value="{{ query }}" placeholder="Назва або псевдонім" maxlength="100">
+    <label class="sr-only" for="type">Тип Pokémon</label>
+    <select id="type" name="type">
+        <option value="">Усі типи</option>
+        {% for kind in types %}
+        <option value="{{ kind }}" {% if kind == pokemon_type %}selected{% endif %}>{{ kind }}</option>
+        {% endfor %}
+    </select>
+    <button>Застосувати</button>
+    {% if query or pokemon_type %}<a href="{{ url_for('collection') }}">Скинути</a>{% endif %}
+</form>
+{% if pokemon_list %}
+<section class="grid" aria-label="Збережені Pokémon">
+    {% for pokemon in pokemon_list %}
+    <article class="card">
+        {% include "_pokemon.html" %}
+        <div class="actions">
+            <a href="{{ url_for('edit', local_id=pokemon.id) }}">Редагувати</a>
+            <form action="{{ url_for('remove', local_id=pokemon.id) }}" method="post">
+                <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+                <button class="danger">Видалити</button>
+            </form>
+        </div>
+    </article>
+    {% endfor %}
+</section>
+{% elif query or pokemon_type %}
+<p class="notice">За цими фільтрами записів не знайдено.</p>
+{% else %}
+<p class="notice">Колекція порожня. <a href="{{ url_for('index') }}">Знайдіть Pokémon</a>, щоб додати перший запис.</p>
+{% endif %}
+{% endblock %}

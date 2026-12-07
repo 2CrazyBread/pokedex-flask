@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Покедекс{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="site-header">
+    <div class="wrap top">
+        <a class="brand" href="{{ url_for('index') }}"><span class="ball" aria-hidden="true"></span> Покедекс</a>
+        <nav aria-label="Головна навігація">
+            <a href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}aria-current="page"{% endif %}>Пошук</a>
+            <a href="{{ url_for('collection') }}" {% if request.endpoint == 'collection' %}aria-current="page"{% endif %}>Колекція</a>
+        </nav>
+    </div>
+</header>
+<main class="wrap">
+    {% for message in get_flashed_messages() %}
+    <p class="notice" role="status">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+</main>
+<footer class="wrap">Дані та зображення з <a href="https://pokeapi.co/">PokéAPI</a></footer>
+</body>
+</html>

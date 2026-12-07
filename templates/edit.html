@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Редагування · Покедекс{% endblock %}
+{% block content %}
+<h1>Редагування {{ pokemon.name|capitalize }}</h1>
+<form class="editor" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label for="nickname">Псевдонім</label>
+    <input id="nickname" name="nickname" value="{{ pokemon.nickname }}" maxlength="60">
+    <label for="notes">Нотатки</label>
+    <textarea id="notes" name="notes" rows="5" maxlength="500">{{ pokemon.notes }}</textarea>
+    <div class="actions">
+        <button>Зберегти</button>
+        <a href="{{ url_for('collection') }}">Скасувати</a>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,18 @@
+<div class="art">
+    {% if pokemon.artwork_url %}
+    <img src="{{ pokemon.artwork_url }}" alt="{{ pokemon.name|capitalize }}" width="180" height="180">
+    {% endif %}
+</div>
+<div class="details">
+    <div class="number">#{{ '%03d'|format(pokemon.external_id) }}</div>
+    <h2>{{ pokemon.nickname or pokemon.name|replace('-', ' ')|title }}</h2>
+    {% if pokemon.nickname %}<p>{{ pokemon.name }}</p>{% endif %}
+    <ul class="types" aria-label="Типи">
+        {% for kind in pokemon.types %}<li>{{ kind }}</li>{% endfor %}
+    </ul>
+    <dl>
+        <div><dt>Зріст</dt><dd>{{ pokemon.height_dm / 10 }} м</dd></div>
+        <div><dt>Вага</dt><dd>{{ pokemon.weight_hg / 10 }} кг</dd></div>
+    </dl>
+    {% if pokemon.notes %}<p class="notes">{{ pokemon.notes }}</p>{% endif %}
+</div>

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Знайдіть Pokémon</h1>
+        <p>Введіть англійську назву або номер у PokéAPI.</p>
+        <form class="search" action="{{ url_for('index') }}" method="get">
+            <label class="sr-only" for="q">Назва або номер Pokémon</label>
+            <input id="q" name="q" value="{{ query|default('') }}" placeholder="Наприклад, pikachu або 25" maxlength="100" required>
+            <button>Знайти</button>
+        </form>
+        <div class="examples">
+            <span>Спробуйте</span>
+            {% for name in ('pikachu', 'bulbasaur', 'charizard') %}
+            <a href="{{ url_for('index', q=name) }}">{{ name|capitalize }}</a>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><span class="ball"></span></div>
+</section>
+{% if error %}<p role="alert" class="notice error">{{ error }}</p>{% endif %}
+{% if pokemon %}
+<article class="card result">
+    {% include "_pokemon.html" %}
+    <form action="{{ url_for('add_to_collection') }}" method="post" class="actions">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <input type="hidden" name="query" value="{{ query }}">
+        <button>Додати до колекції</button>
+    </form>
+</article>
+{% endif %}
+{% endblock %}
